@@ -46,23 +46,30 @@
       <button type="button" data-nombre="9">9</button>
       <button type="button" data-nombre="10">10</button>
     </div>
+    <p id="compteur">Nombre d'essais : 0</p>
     <div id="message" role="status" aria-live="polite">Choisis un nombre pour commencer !</div>
     <button type="button" id="rejouer">🔄 Rejouer</button>
     <p class="petit">Bonne chance ! 😊</p>
   </main>
   <script>
     let nombreSecret;
+    let tentatives = 0;
     const boutons = document.querySelectorAll('[data-nombre]');
     const message = document.getElementById('message');
+    const compteur = document.getElementById('compteur');
 
     function nouvellePartie() {
       nombreSecret = Math.floor(Math.random() * 10) + 1;
+      tentatives = 0;
+      compteur.textContent = 'Nombre d’essais : 0';
       message.textContent = 'Choisis un nombre pour commencer !';
       boutons.forEach(bouton => bouton.disabled = false);
     }
 
     boutons.forEach(bouton => {
       bouton.addEventListener('click', () => {
+        tentatives++;
+        compteur.textContent = 'Nombre d’essais : ' + tentatives;
         const choix = Number(bouton.dataset.nombre);
         if (choix < nombreSecret) {
           message.textContent = 'C’est plus grand ! Essaie encore.';

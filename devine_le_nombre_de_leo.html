@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devine le nombre de Léo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; font-family: Arial, sans-serif; color: #183153;
+      background: linear-gradient(135deg, #e8f3ff, #f5edff);
+    }
+    .jeu {
+      width: 100%; max-width: 430px; padding: 28px 22px; text-align: center;
+      background: white; border-radius: 22px; box-shadow: 0 12px 35px #23395b20;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { line-height: 1.5; }
+    .nombres { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 24px 0; }
+    button {
+      border: 0; border-radius: 12px; padding: 14px 8px; font-size: 19px; font-weight: bold;
+      color: white; background: #3978d6; cursor: pointer; transition: transform .12s, background .12s;
+    }
+    button:hover:not(:disabled) { background: #245eaf; transform: translateY(-2px); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #message { min-height: 52px; margin: 14px 0; font-size: 19px; font-weight: bold; }
+    #rejouer { margin-top: 8px; padding: 12px 22px; background: #16865b; font-size: 16px; }
+    #rejouer:hover { background: #116b48; }
+    .petit { color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="jeu">
+    <h1>🎯 Devine le nombre de Léo</h1>
+    <p>Léo a choisi un nombre entre <strong>1 et 10</strong>.<br>À toi de le trouver !</p>
+    <div class="nombres" id="nombres" aria-label="Choisis un nombre">
+      <button type="button" data-nombre="1">1</button>
+      <button type="button" data-nombre="2">2</button>
+      <button type="button" data-nombre="3">3</button>
+      <button type="button" data-nombre="4">4</button>
+      <button type="button" data-nombre="5">5</button>
+      <button type="button" data-nombre="6">6</button>
+      <button type="button" data-nombre="7">7</button>
+      <button type="button" data-nombre="8">8</button>
+      <button type="button" data-nombre="9">9</button>
+      <button type="button" data-nombre="10">10</button>
+    </div>
+    <div id="message" role="status" aria-live="polite">Choisis un nombre pour commencer !</div>
+    <button type="button" id="rejouer">🔄 Rejouer</button>
+    <p class="petit">Bonne chance ! 😊</p>
+  </main>
+  <script>
+    let nombreSecret;
+    const boutons = document.querySelectorAll('[data-nombre]');
+    const message = document.getElementById('message');
+
+    function nouvellePartie() {
+      nombreSecret = Math.floor(Math.random() * 10) + 1;
+      message.textContent = 'Choisis un nombre pour commencer !';
+      boutons.forEach(bouton => bouton.disabled = false);
+    }
+
+    boutons.forEach(bouton => {
+      bouton.addEventListener('click', () => {
+        const choix = Number(bouton.dataset.nombre);
+        if (choix < nombreSecret) {
+          message.textContent = 'C’est plus grand ! Essaie encore.';
+        } else if (choix > nombreSecret) {
+          message.textContent = 'C’est plus petit ! Essaie encore.';
+        } else {
+          message.textContent = '🎉 Bravo ! Tu as gagné !';
+          boutons.forEach(b => b.disabled = true);
+        }
+      });
+    });
+
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+    nouvellePartie();
+  </script>
+</body>
+</html>
